@@ -1,0 +1,227 @@
+<!-- ====================== EECS 493 Assignment 3 Starter Code ====================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asteroids</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style/index.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+
+  <!--
+    JS
+    Recall that in class, we talked about using `type="module"` when importing scripts.
+    Here, we're not doing that and are using `defer` instead. The reason is because in this
+    assignment, we're not running a server that serves the frontend (and are just accessing
+    the file directly, which means we're accessing it over the `file://` protocol). A module
+    script cannot load over the `file://` protocol, because the browser treats a local file
+    as an opaque origin and blocks the request, so nothing would run when you open this page
+    by double-clicking it.
+
+    But with `defer`, the script is fetched while the page is parsed, but does not run
+    until the whole document exists, so every element it accesses is guaranteed to be there.
+  -->
+  <script src="scripts/page.js" defer></script>
+</head>
+
+<body>
+  <div class="outer-container">
+    <main class="game-window">
+
+      <!-- ================ ASSIGNMENT 2 CODE GOES HERE ================ -->
+      <!-- Main Menu -->
+      <section id="main-menu" aria-labelledby="game-title">
+        <header class="menu-header">
+          <img src="src/asteroid.png" alt="">
+          <h1 id="game-title">Asteroids</h1>
+          <img src="src/asteroid.png" alt="">
+        </header>      
+
+         <div class="menu-buttons">
+           <button id="play-button" type="button">Play game!</button>
+           <button id="settings-button" type="button">Settings</button>
+         </div>
+       </section>
+
+      <!-- Settings -->
+      <dialog id="settings" aria-labelledby="settings-title">
+        <h2 id="settings-title">Settings</h2>
+      
+        <div class="volume-control">
+          <label for="volume">Volume:</label>
+          <output id="volume-value" for="volume">50</output>
+          <input id="volume" type="range" min="1" max="100" value="50">
+        </div>
+      
+        <fieldset class="difficulty-control">
+          <legend>Difficulty</legend>
+      
+          <div class="difficulty-options">
+            <label class="difficulty-option">
+              <input type="radio" name="difficulty" value="easy">
+              <span>Easy</span>
+            </label>
+      
+            <label class="difficulty-option">
+              <input type="radio" name="difficulty" value="normal" checked>
+              <span>Normal</span>
+            </label>
+      
+            <label class="difficulty-option">
+              <input type="radio" name="difficulty" value="hard">
+              <span>Hard</span>
+            </label>
+          </div>
+        </fieldset>
+      
+        <form method="dialog">
+          <button type="submit">Close</button>
+        </form>
+      </dialog>
+
+
+      <!-- Tutorial -->
+      <section id="tutorial" aria-labelledby="tutorial-title" hidden>
+        <h2 id="tutorial-title">How to play</h2>
+      
+        <p>
+          <span class="tutorial-action">Avoid</span>
+          <span class="tutorial-term">asteroids</span>!
+        </p>
+        <img src="src/asteroid.png" alt="Asteroid">
+      
+        <p>
+          <span class="tutorial-action">Collect</span>
+          <span class="tutorial-term">shields</span>!
+          <span class="tutorial-action">Travel</span> through
+          <span class="tutorial-term">portals</span> to the next level!
+        </p> 
+        <div class="tutorial-items">
+          <img src="src/shield.gif" alt="Shield">
+          <img src="src/port.gif" alt="Portal">
+        </div>
+      
+        <p>
+          <span class="tutorial-action">Gain</span> as many
+          <span class="tutorial-term">points</span> as possible!
+        </p>
+      
+        <button id="start-button" type="button">Start</button>
+      </section>
+
+      <!-- =================== ASSIGNMENT 2 CODE END =================== -->
+
+      <!-- Gameplay -->
+      <section id="actual-game" hidden>
+        <div id="scoreboard" aria-label="Game statistics">
+          <div>Score: <span id="score-value">0</span></div>
+          <div>Danger: <span id="danger-value">20</span></div>
+          <div>Level: <span id="level-value">1</span></div>
+        </div>
+
+        <button id="pause-button" type="button" hidden>
+          <img src="src/pause.png" alt="Pause game">
+        </button>
+
+        <!-- Get Ready -->
+        <div id="get-ready" hidden>
+          <h2>Get Ready!</h2>
+          <img src="src/arrowkeys.png" alt="Arrow keys">
+          <p>Use arrow keys to move.</p>
+        </div>
+
+        <!-- The rocket, asteroids, shields and portals are added in here by page.js -->
+        <div id="game-board" hidden></div>
+
+        <section id="pause-menu" hidden>
+          <div class="pause-card">
+            <h2>Game Paused</h2>
+        
+            <img src="src/pause-rocket.gif" alt="Rocket">
+        
+            <button id="resume-button" type="button">Resume</button>
+        
+            <div class="pause-secondary-buttons">
+              <button id="restart-button" type="button">Restart</button>
+              <button id="exit-button" type="button">Exit</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="restart-confirmation" hidden>
+          <h2>Are you sure you want to restart?</h2>
+        
+          <div class="restart-confirmation-buttons">
+            <button id="restart-yes-button" type="button">Yes</button>
+            <button id="restart-no-button" type="button">No</button>
+          </div>
+        </section>
+        
+        <section id="restarting" hidden>
+          <h2>Restarting...</h2>
+        </section>
+
+        <!-- Scoreboard -->
+
+        <!-- Pause Button -->
+
+      </section>
+      <section id="game-over" hidden>
+        <header class="menu-header">
+          <img src="src/asteroid.png" alt="">
+          <h1>Asteroids</h1>
+          <img src="src/asteroid.png" alt="">
+        </header>
+      
+        <div class="game-over-content">
+          <h2>Game Over!</h2>
+          <p>You have to fix your spaceship!</p>
+          <p>Score: <span id="final-score">0</span></p>
+          <button id="start-over-button" type="button">Start Over</button>
+        </div>
+      </section>
+
+      <!-- Pause Menu -->
+
+      <!-- Restart Confirmation -->
+
+      <!-- Restarting -->
+
+      <!-- Game Over -->
+
+      <!--
+        A <template> is not drawn on the page. page.js should copy this one whenever it
+        needs another asteroid.
+      -->
+      <template id="asteroid-template">
+        <div class="asteroid"><img src="src/asteroid.png" alt=""></div>
+      </template>
+
+      <template id="rocket-template">
+        <div id="rocket">
+          <img src="src/player/player.gif" alt="Player rocket">
+        </div>
+      </template>
+
+      <template id="portal-template">
+        <div class="portal">
+          <img src="src/port.gif" alt="Portal">
+        </div>
+      </template>
+
+      <template id="shield-template">
+        <div class="shield">
+          <img src="src/shield.gif" alt="Shield">
+        </div>
+      </template>
+
+
+    </main>
+  </div>
+</body>
+
+</html>
